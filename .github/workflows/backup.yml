@@ -1,4 +1,4 @@
-# Nightly backup of the Neon database (Neon's free plan keeps only 6 hours of history).
+# Backup of the Neon database, run by hand (Neon's free plan keeps only 6 hours of history).
 # The dump is encrypted with a passphrase before it is stored, because it holds farmers' details.
 #
 # Setup once: GitHub repo -> Settings -> Secrets and variables -> Actions -> New repository secret
@@ -10,9 +10,9 @@
 name: Database backup
 
 on:
-  schedule:
-    - cron: "30 21 * * *"     # 3:00 a.m. India time
-  workflow_dispatch:           # or run it by hand from the Actions tab
+  # The nightly run is switched off. Only run it by hand from the Actions tab (after adding the secrets).
+  # To switch it back on, add:  schedule: [ { cron: "30 21 * * *" } ]   (3:00 a.m. India time)
+  workflow_dispatch:
 
 permissions:
   contents: read
